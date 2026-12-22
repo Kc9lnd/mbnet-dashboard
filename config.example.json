@@ -1,0 +1,23 @@
+{
+  "status_file": "/run/mbnet-dashboard/status.json",
+  "radio_feed_url": "https://radio.example.invalid",
+  "weather_url": "https://weather.example.invalid/weewx/",
+  "weather_station": "Local weather station",
+  "weather_timezone": "America/Chicago",
+  "weather_timestamp_format": "%d/%m/%y %H:%M:%S",
+  "weather_labels": {
+    "temperature": "Acurite Temperature WX Station",
+    "humidity": "Acurite WX Station Humidity"
+  },
+  "links": {
+    "website": "https://www.example.invalid/",
+    "weather": "https://weather.example.invalid/weewx/",
+    "aircraft": "https://radio.example.invalid/radar/",
+    "scanner": "https://radio.example.invalid/scanner/"
+  },
+  "navigation": [
+    {"label": "Proxmox", "url": "https://proxmox.example.invalid/"},
+    {"label": "Portainer", "url": "https://portainer.example.invalid/"},
+    {"label": "Weather Station", "url": "https://weather.example.invalid/weewx/"}
+  ]
+}

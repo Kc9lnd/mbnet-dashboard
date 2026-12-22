@@ -1,0 +1,8 @@
+config.json
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.bak
+backups/
+status.json
