@@ -1,0 +1,976 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --border: #334155;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 1.6rem;
+}
+
+header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.metric {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.success { color: var(--success); }
+.warning { color: var(--warning); }
+.danger  { color: var(--danger); }
+
+section {
+    margin-bottom: 24px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+.service-link {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+}
+
+.service-link:hover {
+    border-color: var(--accent);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Aircraft and scanner monitoring */
+
+.data-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-row:last-child {
+    border-bottom: none;
+}
+
+.data-name {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.data-detail {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.play-button {
+    background: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    min-height: 44px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.play-button:hover {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+}
+
+.play-button:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+audio {
+    width: 100%;
+    margin: 10px 0;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+#scanner-talkgroup {
+    font-size: 1.3rem;
+    overflow-wrap: anywhere;
+}
+
+#aircraft-list,
+#scanner-calls {
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+
+/* Compact current conditions */
+
+#current-conditions {
+    margin-bottom: 18px;
+}
+
+#current-conditions > h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+#current-conditions > .card {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: minmax(145px, 1fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 3px 18px;
+}
+
+#current-conditions > .card > div:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#current-conditions #wx-temperature {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 2.2rem !important;
+    line-height: 1.2;
+}
+
+#current-conditions > .card > div:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+#current-conditions .grid {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 14px;
+}
+
+#current-conditions .grid .metric {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#current-conditions .muted {
+    font-size: 0.78rem;
+}
+
+#current-conditions #wx-status {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    font-size: 0.78rem;
+}
+
+#current-conditions .card > p:last-child {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+    #current-conditions > .card {
+        display: block;
+        padding: 12px;
+    }
+
+    #current-conditions .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 10px 0;
+    }
+
+    #current-conditions #wx-temperature {
+        font-size: 2rem !important;
+    }
+}
+
+
+/* Compact Wi-Fi hotspot monitoring */
+
+#hotspot-monitoring {
+    margin-bottom: 18px;
+}
+
+#hotspot-monitoring h2 {
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+}
+
+#hotspot-monitoring .grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+#hotspot-monitoring .card {
+    padding: 10px 12px;
+    border-radius: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#hotspot-monitoring .card h2 {
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+}
+
+#hotspot-monitoring .metric {
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+#hotspot-monitoring .muted {
+    font-size: 0.78rem;
+}
+
+#hotspot-monitoring p {
+    margin: 4px 0 8px;
+}
+
+/* Compact connected wireless devices */
+
+#hotspot-devices {
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+#hotspot-devices .card {
+    padding: 10px 12px;
+    line-height: 1.4;
+}
+
+#hotspot-devices .metric {
+    font-size: 1rem;
+}
+
+#hotspot-devices .data-detail,
+#hotspot-devices .muted {
+    font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    #hotspot-monitoring .grid,
+    #hotspot-devices {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+
+/* Compact Wi-Fi hotspot monitoring */
+
+#hotspot-monitoring {
+    margin-bottom: 18px;
+}
+
+#hotspot-monitoring h2 {
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+}
+
+#hotspot-monitoring .grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+#hotspot-monitoring .card {
+    padding: 10px 12px;
+    border-radius: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#hotspot-monitoring .card h2 {
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+}
+
+#hotspot-monitoring .metric {
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+#hotspot-monitoring .muted {
+    font-size: 0.78rem;
+}
+
+#hotspot-monitoring p {
+    margin: 4px 0 8px;
+}
+
+/* Compact connected wireless devices */
+
+#hotspot-devices {
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+#hotspot-devices .card {
+    padding: 10px 12px;
+    line-height: 1.4;
+}
+
+#hotspot-devices .metric {
+    font-size: 1rem;
+}
+
+#hotspot-devices .data-detail,
+#hotspot-devices .muted {
+    font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    #hotspot-monitoring .grid,
+    #hotspot-devices {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+
+
+/* Sticky dashboard title bar */
+
+.dashboard-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0b1120;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+
+.dashboard-topbar h1 {
+    font-size: 1.3rem;
+    margin: 0;
+    color: var(--accent);
+}
+
+.dashboard-topbar p {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.quick-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.quick-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: block;
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.quick-nav a:hover,
+.quick-nav a:focus-visible {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+@media (max-width: 600px) {
+    .dashboard-topbar {
+        padding: 8px 12px;
+    }
+
+    .dashboard-topbar h1 {
+        font-size: 1.1rem;
+    }
+
+    .quick-nav a {
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+}
+
+
+
+/* Dual-band hotspot monitoring and power health */
+
+#hotspot-monitoring #hotspot-bands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#hotspot-monitoring #hotspot-devices {
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+#hotspot-bands .card,
+#hotspot-devices .card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#hotspot-bands .card p,
+#hotspot-devices .card p {
+    font-size: 0.8rem;
+    margin: 3px 0;
+}
+
+#hotspot-bands .success,
+#hotspot-devices .success {
+    font-size: 0.8rem;
+}
+
+#power-health {
+    margin-bottom: 18px;
+}
+
+#power-health > h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+#power-health .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#power-health .card {
+    padding: 10px 12px;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+#power-health .card h2 {
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+}
+
+#power-health .metric {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    #hotspot-monitoring #hotspot-devices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+
+/* Compact live information title bar */
+
+.topbar-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.topbar-heading {
+    flex: 0 0 auto;
+}
+
+.topbar-live {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.live-item {
+    flex: 0 0 auto;
+    border-left: 1px solid var(--border);
+    padding-left: 12px;
+}
+
+.live-label {
+    color: var(--muted);
+    font-size: 0.68rem;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.live-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+#topbar-time {
+    color: var(--text);
+}
+
+#topbar-aircraft {
+    color: var(--success);
+}
+
+.topbar-live .live-warning {
+    color: var(--warning) !important;
+}
+
+@media (max-width: 1000px) {
+    .topbar-summary {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .topbar-live {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .live-item {
+        padding-left: 10px;
+    }
+
+    .live-item:first-child {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar-live {
+        gap: 10px;
+    }
+
+    .live-label {
+        font-size: 0.65rem;
+    }
+
+    .live-value {
+        font-size: 0.85rem;
+    }
+}
+
+
+
+/* Title bar infrastructure health indicator */
+
+.infrastructure-indicator {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.health-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--warning);
+}
+
+.health-online {
+    background: var(--success);
+    box-shadow: 0 0 7px rgba(74, 222, 128, 0.5);
+}
+
+.health-offline {
+    background: var(--danger);
+    box-shadow: 0 0 7px rgba(248, 113, 113, 0.5);
+}
+
+.health-unknown {
+    background: var(--warning);
+}
+
+.health-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.health-text-online {
+    color: var(--success);
+}
+
+.health-text-offline {
+    color: var(--danger);
+}
+
+.health-text-unknown {
+    color: var(--warning);
+}
+
+/* MBNet collapsible sidebar */
+
+body.mbnet-sidebar-layout {
+    --sidebar-width: 210px;
+    --header-height: 100px;
+}
+
+body.sidebar-collapsed {
+    --sidebar-width: 62px;
+}
+
+.dashboard-topbar {
+    z-index: 1100;
+}
+
+.sidebar-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-toggle {
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar-toggle:hover,
+.sidebar-toggle:focus-visible {
+    border-color: var(--accent);
+}
+
+.quick-nav.mbnet-sidebar {
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 10px;
+    margin: 0;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    z-index: 1090;
+}
+
+.mbnet-sidebar .sidebar-heading {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px;
+}
+
+.quick-nav.mbnet-sidebar a {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px;
+    text-align: left;
+    font-size: 0.85rem;
+    white-space: normal;
+}
+
+body.mbnet-sidebar-layout > main {
+    margin-left: max(
+        var(--sidebar-width),
+        calc((100% + var(--sidebar-width) - 1400px) / 2)
+    );
+    margin-right: auto;
+}
+
+body.mbnet-sidebar-layout > footer {
+    margin-left: var(--sidebar-width);
+}
+
+body.sidebar-collapsed .sidebar-heading {
+    display: none;
+}
+
+body.sidebar-collapsed .mbnet-sidebar a {
+    font-size: 0;
+    text-align: center;
+    padding: 10px 2px;
+}
+
+body.sidebar-collapsed .mbnet-sidebar a::before {
+    content: attr(data-shortcut);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    body.mbnet-sidebar-layout > main,
+    body.mbnet-sidebar-layout > footer {
+        margin-left: 0;
+    }
+
+    .quick-nav.mbnet-sidebar {
+        display: none;
+        width: min(240px, 85vw);
+        box-shadow: 8px 0 24px rgba(0,0,0,0.4);
+    }
+
+    body.sidebar-mobile-open .quick-nav.mbnet-sidebar {
+        display: flex;
+    }
+}
+
+/* MBNet sidebar refinements */
+
+.quick-nav.mbnet-sidebar {
+    gap: 4px;
+    padding: 8px;
+}
+
+.quick-nav.mbnet-sidebar a {
+    min-height: 38px;
+    padding: 7px 9px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.quick-nav.mbnet-sidebar a::before {
+    content: attr(data-icon);
+    font-size: 1rem;
+    min-width: 18px;
+    text-align: center;
+}
+
+.mbnet-sidebar .sidebar-heading {
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+    padding: 12px 6px 4px;
+}
+
+body.sidebar-collapsed .mbnet-sidebar a {
+    font-size: 0;
+    justify-content: center;
+    padding: 7px 2px;
+}
+
+body.sidebar-collapsed .mbnet-sidebar a::before {
+    content: attr(data-shortcut);
+    font-size: 0.8rem;
+}
+
+.sidebar-toggle {
+    transition: background-color 0.15s;
+}
+
+.sidebar-toggle:hover {
+    background: var(--border);
+}
+
+/* MBNet compact sidebar */
+
+.quick-nav.mbnet-sidebar {
+    gap: 3px;
+    padding: 8px;
+}
+
+.quick-nav.mbnet-sidebar a {
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    border-radius: 6px;
+    gap: 9px;
+}
+
+.mbnet-sidebar .sidebar-heading {
+    font-size: 0.65rem;
+    padding: 8px 5px 3px;
+    letter-spacing: 0.6px;
+}
+
+body:not(.sidebar-collapsed)
+.quick-nav.mbnet-sidebar a::before {
+    display: none;
+}
+
+.mbnet-sidebar .nav-icon {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+body.sidebar-collapsed .nav-icon {
+    display: none;
+}
+
+body.sidebar-collapsed .mbnet-sidebar a {
+    padding: 6px 2px;
+}
+
+/* MBNet final sidebar adjustments */
+
+.mbnet-sidebar .nav-icon {
+    color: inherit;
+}
+
+.quick-nav.mbnet-sidebar a:hover .nav-icon,
+.quick-nav.mbnet-sidebar a:focus-visible .nav-icon {
+    color: inherit;
+}
+
+/* Clickable aircraft counter */
+
+.topbar-aircraft-link {
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.15s;
+}
+
+.topbar-aircraft-link:hover {
+    background-color: rgba(56, 189, 248, 0.08);
+}
+
+.topbar-aircraft-link:hover .live-label {
+    color: var(--accent);
+}
+
+.topbar-aircraft-link:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+/* Clickable weather and scanner indicators */
+
+.topbar-live-link {
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.15s;
+}
+
+.topbar-live-link:hover {
+    background-color: rgba(56, 189, 248, 0.08);
+}
+
+.topbar-live-link:hover .live-label {
+    color: var(--accent);
+}
+
+.topbar-live-link:focus-visible {
+    outline: 2px solid var(--accent);
+}
