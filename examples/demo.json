@@ -1,0 +1,80 @@
+{
+  "system": {
+    "load_1m": 0.42,
+    "memory_available_mib": 2840,
+    "disk_used_percent": 31.8,
+    "uptime_seconds": 251700,
+    "infrastructure": {
+      "proxmox": "Reachable",
+      "website": "Reachable",
+      "weather": "Reachable"
+    },
+    "remote_applications": [
+      {"name": "Portainer", "status": "Reachable", "port": 9443},
+      {"name": "JupyterLab", "status": "Reachable", "port": 8888}
+    ],
+    "power": {
+      "temperature_f": 108.5,
+      "status": "Normal",
+      "severity": "success",
+      "flags": "0x0"
+    },
+    "hotspots": {
+      "status": "Active",
+      "connected_count": 1,
+      "bands": [
+        {
+          "band": "2.4 GHz",
+          "ssid": "Example Lab",
+          "status": "Active",
+          "connected_count": 1,
+          "channel": 6,
+          "interface": "wlan0",
+          "gateway": "192.0.2.1",
+          "devices": [
+            {
+              "hostname": "example-client",
+              "ip": "192.0.2.20",
+              "mac": "02:00:00:00:00:01",
+              "signal_dbm": -52,
+              "tx_bytes": 383020,
+              "rx_bytes": 29401,
+              "connected_seconds": 14320
+            }
+          ]
+        },
+        {
+          "band": "5 GHz",
+          "ssid": "Example Lab 5G",
+          "status": "Active",
+          "connected_count": 0,
+          "channel": 36,
+          "interface": "wlan1",
+          "gateway": "198.51.100.1",
+          "devices": []
+        }
+      ]
+    }
+  },
+  "aircraft": {
+    "status": "ok",
+    "count": 2,
+    "positioned": 2,
+    "aircraft": [
+      {"flight": "DEMO001", "altitude": 32000, "speed": 420, "heading": 110},
+      {"flight": "DEMO002", "altitude": 12000, "speed": 225, "heading": 175}
+    ]
+  },
+  "weather": {
+    "temperature": "48.2 °F",
+    "humidity": "62%",
+    "wind": "NW at 8 mph",
+    "wind_chill": "44.0 °F",
+    "heat_index": "N/A",
+    "dew_point": "35.9 °F",
+    "rain_today": "0.00 in",
+    "rain_rate": "0.00 in/hr",
+    "fence_temperature": "47.5 °F",
+    "fence_humidity": "65%"
+  }
+}
