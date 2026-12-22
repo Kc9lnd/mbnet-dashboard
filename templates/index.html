@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>MBNet Homelab Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <base target="_blank">
+<link rel="icon" type="image/png" sizes="64x64" href="/static/mbnet-tab.png?v=4">
+</head>
+<body data-radio-feed-url="{{ radio_feed_url }}" data-weather-timezone="{{ weather_timezone }}">
+
+<header class="dashboard-topbar">
+    <div class="topbar-summary">
+
+        <div class="topbar-heading">
+            <h1>MBNet Homelab Dashboard</h1>
+            <p class="infrastructure-indicator">
+                <span id="infrastructure-dot"
+                      class="health-dot health-unknown"
+                      aria-hidden="true"></span>
+                Infrastructure &amp; System Monitoring
+                <span id="infrastructure-health"
+                      role="status"
+                      aria-live="polite">Checking</span>
+            </p>
+        </div>
+
+        <div class="topbar-live" aria-label="Live information">
+
+            <div class="live-item">
+                <div class="live-label">Local Time</div>
+                <div class="live-value" id="topbar-time">--</div>
+            </div>
+
+            
+<a class="live-item topbar-live-link"
+   href="{{ links.get('weather') or '#current-conditions' }}"
+   target="{{ '_blank' if links.get('weather') and not links.get('weather').startswith('#') else '_self' }}"
+   rel="noopener noreferrer"
+   title="Open Live Weather Station">
+    <div class="live-label">Outdoor Temp</div>
+    <div class="live-value" id="topbar-temp">--</div>
+</a>
+
+
+            
+<a class="live-item topbar-aircraft-link"
+   href="{{ links.get('aircraft') or '#aircraft-tracking' }}"
+   target="{{ '_blank' if links.get('aircraft') and not links.get('aircraft').startswith('#') else '_self' }}"
+   rel="noopener noreferrer"
+   title="Open Live Aircraft Radar">
+    <div class="live-label">Aircraft Tracked</div>
+    <div class="live-value" id="topbar-aircraft">--</div>
+</a>
+
+
+            
+<a class="live-item topbar-live-link"
+   href="{{ links.get('scanner') or '#radio-scanner' }}"
+   target="{{ '_blank' if links.get('scanner') and not links.get('scanner').startswith('#') else '_self' }}"
+   rel="noopener noreferrer"
+   title="Open Live Radio Scanner">
+    <div class="live-label">Latest Scanner Call</div>
+    <div class="live-value" id="topbar-scanner">--</div>
+</a>
+
+
+        </div>
+    </div>
+
+<nav class="quick-nav" aria-label="Quick Access">
+    {% for item in navigation %}
+    <a class="service-link" href="{{ item.url }}"
+       {% if item.url.startswith('#') %}target="_self"{% endif %}
+       rel="noopener noreferrer">{{ item.label }}</a>
+    {% endfor %}
+</nav>
+</header>
+
+<main>
+    {% if demo %}
+    <p class="muted">Demo using sample data</p>
+    {% endif %}
+
+    <p id="connection-status" class="muted">
+        Waiting for monitoring data...
+    </p>
+
+    <section id="current-conditions">
+        <h2>Current Conditions</h2>
+
+        <div class="card">
+            <div class="muted">{{ weather_station }}</div>
+            <div id="wx-temperature" class="metric"
+                 style="font-size:3rem">--</div>
+            <div class="muted">AcuRite Weather Station</div>
+            <p id="wx-status" class="muted">
+                Waiting for weather observations...
+            </p>
+
+            <div class="grid">
+                <div>
+                    <div class="muted">Humidity</div>
+                    <div class="metric" id="wx-humidity">--</div>
+                </div>
+                <div>
+                    <div class="muted">Wind</div>
+                    <div class="metric" id="wx-wind">--</div>
+                </div>
+                <div>
+                    <div class="muted">Wind Chill</div>
+                    <div class="metric" id="wx-wind-chill">--</div>
+                </div>
+                <div>
+                    <div class="muted">Heat Index</div>
+                    <div class="metric" id="wx-heat-index">--</div>
+                </div>
+                <div>
+                    <div class="muted">Dew Point</div>
+                    <div class="metric" id="wx-dew-point">--</div>
+                </div>
+                <div>
+                    <div class="muted">Rain Today</div>
+                    <div class="metric" id="wx-rain-today">--</div>
+                </div>
+                <div>
+                    <div class="muted">Rain Rate</div>
+                    <div class="metric" id="wx-rain-rate">--</div>
+                </div>
+                <div>
+                    <div class="muted">Fence Temperature</div>
+                    <div class="metric" id="wx-fence-temp">--</div>
+                </div>
+                <div>
+                    <div class="muted">Fence Humidity</div>
+                    <div class="metric" id="wx-fence-humidity">--</div>
+                </div>
+            </div>
+
+            <p>
+                {% if links.get('weather') and not links.get('weather').startswith('#') %}
+                <a href="{{ links['weather'] }}" rel="noopener noreferrer">
+                    View Full Weather Station
+                </a>
+                {% endif %}
+            </p>
+        </div>
+    </section>
+
+        <section id="hotspot-monitoring">
+        <h2>Wi-Fi Hotspot Monitoring</h2>
+
+        <p id="hotspot-status" class="muted">
+            Waiting for hotspot data...
+        </p>
+
+        <div class="grid" id="hotspot-bands">
+            <div class="card muted">Waiting for hotspot data...</div>
+        </div>
+
+        <h2 style="margin-top:12px">Connected Wireless Devices</h2>
+
+        <div class="grid" id="hotspot-devices">
+            <div class="card muted">Waiting for devices...</div>
+        </div>
+    </section>
+
+    <section id="power-health">
+        <h2>Pi4 Power Health</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h2>CPU Temperature</h2>
+                <div class="metric" id="power-temperature">--</div>
+            </div>
+
+            <div class="card">
+                <h2>Power Status</h2>
+                <div class="metric" id="power-status">--</div>
+                <div class="muted" id="power-flags">--</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="system-overview">
+        <h2>Pi4 System Overview</h2>
+        <div class="grid">
+            <div class="card">
+                <h2>CPU Load</h2>
+                <div class="metric" id="cpu-load">--</div>
+                <div class="muted">1-minute average</div>
+            </div>
+            <div class="card">
+                <h2>Available Memory</h2>
+                <div class="metric" id="memory">--</div>
+            </div>
+            <div class="card">
+                <h2>Root Storage</h2>
+                <div class="metric" id="disk">--</div>
+            </div>
+            <div class="card">
+                <h2>System Uptime</h2>
+                <div class="metric" id="uptime">--</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Remote Application Availability</h2>
+        <p class="muted">HTTP reachability of remote applications.</p>
+        <div class="grid" id="containers">
+            <div class="card muted">
+                Waiting for application monitoring data...
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Infrastructure Monitoring</h2>
+        <div class="grid">
+            <div class="card">
+                <h2>Proxmox</h2>
+                <div class="metric" id="proxmox">--</div>
+                <div class="muted">Virtualization host</div>
+            </div>
+            <div class="card">
+                <h2>MBNet Website</h2>
+                <div class="metric" id="website">--</div>
+                {% if links.get('website') and not links.get('website').startswith('#') %}
+                <a href="{{ links['website'] }}" rel="noopener noreferrer">Visit Website</a>
+                {% endif %}
+            </div>
+            <div class="card">
+                <h2>WeeWX Weather Station</h2>
+                <div class="metric" id="weather">--</div>
+                {% if links.get('weather') and not links.get('weather').startswith('#') %}
+                <a href="{{ links['weather'] }}" rel="noopener noreferrer">
+                    View Weather
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section id="aircraft-tracking">
+        <h2>Aircraft Tracking</h2>
+        <p id="aircraft-status" class="muted">
+            Waiting for aircraft data...
+        </p>
+        <div class="grid">
+            <div class="card">
+                <h2>Aircraft Tracked</h2>
+                <div class="metric" id="aircraft-count">--</div>
+            </div>
+            <div class="card">
+                <h2>Aircraft With Positions</h2>
+                <div class="metric" id="aircraft-positioned">--</div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+            <h2>Tracked Aircraft</h2>
+            <div id="aircraft-list" class="muted">
+                Waiting for data...
+            </div>
+            <p>
+                {% if links.get('aircraft') and not links.get('aircraft').startswith('#') %}
+                <a href="{{ links['aircraft'] }}" rel="noopener noreferrer">
+                    Open Full Radar
+                </a>
+                {% endif %}
+            </p>
+        </div>
+    </section>
+
+    <section id="radio-scanner">
+        <h2>Radio Scanner</h2>
+        <p id="scanner-status" class="muted">
+            Waiting for scanner data...
+        </p>
+
+        <div class="card">
+            <h2>Most Recent Talkgroup</h2>
+            <div class="metric" id="scanner-talkgroup">--</div>
+            <p id="scanner-time" class="muted">--</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+            <h2>Audio Player</h2>
+            <p id="scanner-playing" class="muted">
+                Select a recording below
+            </p>
+            <audio id="scanner-player"
+                   controls preload="none"
+                   style="width:100%">
+            </audio>
+            <p>
+                <label>
+                    <input type="checkbox"
+                           id="scanner-autoplay">
+                    Autoplay new recordings
+                </label>
+            </p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+            <h2>Recent Transmissions</h2>
+            <div id="scanner-calls" class="muted">
+                Waiting for recordings...
+            </div>
+            <p>
+                {% if links.get('scanner') and not links.get('scanner').startswith('#') %}
+                <a href="{{ links['scanner'] }}" rel="noopener noreferrer">
+                    Open Full Scanner
+                </a>
+                {% endif %}
+            </p>
+        </div>
+    </section>
+
+    
+
+</main>
+
+<footer>
+    MBNet &bull; Private Infrastructure Dashboard
+    <br>
+    <span id="last-updated">Awaiting first update</span>
+</footer>
+
+<script src="/static/dashboard.js" defer></script>
+
+</body>
+</html>
